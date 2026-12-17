@@ -1406,9 +1406,9 @@ G.data = (() => {
 'use strict';
 window.G = window.G || {};
 
-/* ============ 程序化像素精灵库 v3（高分辨率 Q 版建模） ============
- * 规则：色板键与美术字符均为单字符；三档阴影 + 描边 + 高光；
- * 行走动画由腿部行平移生成 _w1/_w2 帧。
+/* ============ 程序化像素精灵库 v4（元气骑士风 Q 版建模） ============
+ * 风格：大头 Q 版（头占身高 55%+）、粗描边、大眼 + 白色高光、
+ * 扁平高饱和配色、三档明暗。行走帧由腿部行平移生成 _w1/_w2。
  */
 G.sprites = (() => {
   const defs = {};   // name -> {p, m}
@@ -1416,88 +1416,88 @@ G.sprites = (() => {
   const tileCache = {};
 
   function add(name, p, m) { defs[name] = { p, m }; }
+  const R = (ch, n) => ch.repeat(n);
 
-  /* ================= 主角（24x24 三视图） ================= */
-  // O描边 H发 h发中 d发暗 S肤 s肤暗 E眼 A甲 a甲暗 L甲高光 C披风 c披风暗 B带 G金 g金暗 K靴 k靴亮
-  const PP = 'O=#14141c,H=#e8e8f4,h=#b8b8cc,d=#8a8a9c,S=#f8d8b0,s=#e0b890,E=#2a2a3a,' +
-    'A=#4a6aa8,a=#34507e,L=#8ab0d8,C=#a83a3a,c=#7a2828,B=#5c3a1e,G=#e8b848,g=#b08420,K=#3a3a44,k=#5a5a66';
+  /* ================= 主角（24x24 三视图 · 大头 Q 版骑士） ================= */
+  // O描边 H发 h发暗 S肤 s肤暗 E眼 W眼高光 A甲 a甲暗 L甲高光 C披风 c披风暗 B带 G金 K靴 k靴亮
+  const PP = 'O=#1b1622,H=#eef1fa,h=#b9c2da,S=#ffd9b3,s=#e8b890,E=#25223c,W=#ffffff,A=#4a7ad0,a=#33549c,L=#a8d0ff,C=#e04a4a,c=#a83030,B=#5c3a1e,G=#ffd35c,K=#3a3248,k=#5a5270';
   add('p_front', PP, [
     '........................',
-    '........................',
-    '.........OOOOOO........',
-    '.......OOHHHHHHHO......',
-    '......OHHHHHHHHHHHO....',
-    '.....OHHHHHHHHHHHHHO...',
-    '.....OHHHHHHHHHHHHHO...',
-    '.....OHHHHSSSSHHHHO....',
-    '.....OHHHSEEHHHSEEHHO..',
-    '.....OHHHSSSSSSSHHO....',
-    '.....OHHHHSSSSHHHHO....',
-    '......OHHHHHHHHHHHHO...',
-    '.......OOHHHHHHHHOO....',
-    '.........OOOOOOOO......',
-    '.......OOAAAAAAAAOO....',
-    '...CCOOAAAAAAAAAAAACO..',
-    '..CCOAAAALAAAALAAAAACO.',
-    '..COAAALAAAAALAAAAACO..',
-    '..COAAaAAAAAaAAAAACO...',
-    '..COAAaAAAAAaAAAAACO...',
-    '...COOAAAAAAAAAAAAACO..',
-    '...OOOGGGGGGGGGGGGGO...',
-    '....OOOKKKKOOOKKKKOO...',
-    '....OOkKkKOOOkKkKO.....'
+    '.......OOOOOOOOOO.......',
+    '.....OOHHHHHHHHHHOO.....',
+    '....OHHHHHHHHHHHHHHO....',
+    '...OHHHHHHHHHHHHHHHHO...',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHhHHHHHhHHHHHhHHO..',
+    '..OHHHSSSSSSSSSSSSHHHO..',
+    '..OHHHSSWESSSSWESSHHHO..',
+    '..OHHHSSEESSSSEESSHHHO..',
+    '..OHHHSSSSSSSSSSSSHHHO..',
+    '...OHHSSSSSSSSSSSSHHO...',
+    '....OHHSSSSSSSSSSHHO....',
+    '......OOOSSSSSSOOO......',
+    '..CCOOAAAAAAAAAAAAOOCC..',
+    '..COAAALAAAAAAAALAAAOC..',
+    '..COAAAaAAAAAAAaAAAAOC..',
+    '..COAAAaAAAAAAAaAAAAOC..',
+    '..COO' + R('G', 14) + 'OOC..',
+    '......OKKKO..OKKKO......',
+    '......OKkKO..OKkKO......',
+    '......OKKKO..OKKKO......',
+    '......OOOOO..OOOOO......'
   ]);
   add('p_side', PP, [
     '........................',
-    '........................',
-    '.........OOOOOO........',
-    '.......OOHHHHHHHO......',
-    '......OHHHHHHHHHHHO....',
-    '.....OHHHHHHHHHHHHHO...',
-    '.....OHHHHHHHHHHHHHO...',
-    '.....OHHSSHHHHHHHHHO...',
-    '.....OHSEEHHHHHHHHHO...',
-    '.....OHHSSSHHHHHHHHO...',
-    '.....OHHHHHHHHHHHHHO...',
-    '......OHHHHHHHHHHHHO...',
-    '.......OOHHHHHHHHOO....',
-    '.........OOOOOOOO......',
-    '.......OOAAAAAAAAOO....',
-    '...CCOOAAAAAAAAAAAACO..',
-    '..CCOAAAALAAAALAAAAACO.',
-    '..COAAALAAAAALAAAAACO..',
-    '..COAAaAAAAAaAAAAACO...',
-    '...COAAaAAAAAaAAAAACO..',
-    '...CCOOAAAAAAAAAAAAACO.',
-    '....OOOGGGGGGGGGGGGO...',
-    '.....OOOKKKKOOOKKKKO...',
-    '.....OOkKkKOOOkKkKO....'
+    '.......OOOOOOOOOO.......',
+    '.....OOHHHHHHHHHHOO.....',
+    '....OHHHHHHHHHHHHHHO....',
+    '...OHHHHHHHHHHHHHHHHO...',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHhHHHHHHHHhHHHO..',
+    '..OHHHHHSSSSSSSSHHHHHO..',
+    '..OHHHHHSSSWESSSHHHHHO..',
+    '..OHHHHHSSSEESSSHHHHHO..',
+    '..OHHHHHSSSSSSSSHHHHHO..',
+    '..OHHHHHHSSSSSSHHHHHHO..',
+    '...OHHHHHSSSSSSHHHHHO...',
+    '.....OOOOSSSSSSOOOO.....',
+    '..CCOOAAAAAAAAAAAAOO....',
+    '..COAAALAAAAAAAALAAAO...',
+    '..COAAAaAAAAAAAaAAAAO...',
+    '..COAAAaAAAAAAAaAAAAO...',
+    '...COO' + R('G', 13) + 'O....',
+    '......OKKKO.OKKKO.......',
+    '......OKkKO.OKkKO.......',
+    '......OKKKO.OKKKO.......',
+    '......OOOOO.OOOOO.......'
   ]);
   add('p_back', PP, [
     '........................',
-    '........................',
-    '.........OOOOOO........',
-    '.......OOHHHHHHHO......',
-    '......OHHHHHHHHHHHO....',
-    '.....OHHHHHHHHHHHHHO...',
-    '....OHHHHHHHHHHHHHHHO..',
-    '....OHHHHHHHHHHHHHHHO..',
-    '....OHHHHHHHHHHHHHHHO..',
-    '....OHHHHHHHHHHHHHHHO..',
-    '.....OHHHHHHHHHHHHHO...',
-    '......OHHHHHHHHHHHHO...',
-    '.......OOHHHHHHHHOO....',
-    '.........OOOOOOOO......',
-    '.......OOAAAAAAAAOO....',
-    '...CCOOAAAAAAAAAAAACO..',
-    '..CCOAAAAAAAAAAAAAACCO.',
-    '..COAAAAAAAAAAAAAAAACO.',
-    '..COAAaAAAAAAaAAAAACO..',
-    '...COAAaAAAAAAaAAAACO..',
-    '...CCOOAAAAAAAAAAAACO..',
-    '....OOOGGGGGGGGGGGGO...',
-    '.....OOOKKKKOOOKKKKO...',
-    '.....OOkKkKOOOkKkKO....'
+    '.......OOOOOOOOOO.......',
+    '.....OOHHHHHHHHHHOO.....',
+    '....OHHHHHHHHHHHHHHO....',
+    '...OHHHHHHHHHHHHHHHHO...',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHhHHHHHhHHHHHhHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '..OHHHHHHHHHHHHHHHHHHO..',
+    '...OHHHHHHHHHHHHHHHHO...',
+    '....OHHHHHHHHHHHHHHO....',
+    '......OOOOOOOOOOOO......',
+    '..CCOOAAAAAAAAAAAAOOCC..',
+    '..CO' + R('C', 16) + 'OC..',
+    '..CO' + 'CCCCCCCc' + R('C', 8) + 'OC..',
+    '..CO' + 'CCCCCCCc' + R('C', 8) + 'OC..',
+    '..COO' + R('G', 14) + 'OOC..',
+    '......OKKKO..OKKKO......',
+    '......OKkKO..OKkKO......',
+    '......OKKKO..OKKKO......',
+    '......OOOOO..OOOOO......'
   ]);
 
   /* ================= 武器 ================= */
@@ -1596,34 +1596,35 @@ G.sprites = (() => {
     '......'
   ]);
 
-  /* ================= 敌人 ================= */
-  add('e_slime0', 'O=#14141c,G=#5ad06a,g=#3a9a4a,v=#2a6a34,L=#c8f8d0,E=#2a3a2a,S=#2a6a34', [
-    '................',
+  /* ================= 敌人（元气骑士风大头 Q 版） ================= */
+  // 史莱姆：大眼睛 + 高光
+  add('e_slime0', 'O=#1b1622,G=#5ad06a,g=#3a9a4a,v=#2a6a34,L=#d0ffd8,W=#ffffff,E=#1b1622', [
     '................',
     '................',
     '.....OOOOOO.....',
     '...OOGGGGGGOO...',
-    '..OGLGGGGGGGGO..',
+    '..OGGLGGGGGGGO..',
     '.OGGGGGGGGGGGGO.',
-    '.OGGGEEGGGGEEGO.',
-    '.OGGGSSGGGGSSGO.',
-    '.OGGvGGGGGGvGGO.',
+    '.OGGWEGGGGWEGGO.',
+    '.OGGEEGGGGEEGGO.',
     '.OGGGGGGGGGGGGO.',
     '..OGGGGGGGGGGO..',
-    '...OOOOOOOOOO...'
+    '...OOOOOOOOOO...',
+    '................'
   ]);
-  add('e_slime1', 'O=#14141c,G=#5ad06a,g=#3a9a4a,v=#2a6a34,L=#c8f8d0,E=#2a3a2a,S=#2a6a34', [
+  add('e_slime1', 'O=#1b1622,G=#5ad06a,g=#3a9a4a,v=#2a6a34,L=#d0ffd8,W=#ffffff,E=#1b1622', [
     '................',
     '................',
     '................',
     '...OOOOOOOOOO...',
     '..OGGGGGGGGGGO..',
-    '.OGLGGGGGGGGGGO.',
-    'OGGGGEEGGGGEEGO.',
-    'OGGGGSSGGGGSSGO.',
-    'OGGGvGGGGGGvGGO.',
+    '.OGGLGGGGGGGGGO.',
+    'OGGGWEGGGGWEGGGO',
+    'OGGGEEGGGGEEGGGO',
     '.OGGGGGGGGGGGGO.',
-    '..OOOOOOOOOOOO..'
+    '..OOOOOOOOOOOO..',
+    '................',
+    '................'
   ]);
   add('e_bat0', 'O=#14141c,B=#6a6a7a,b=#4a4a5a,R=#e84a4a,W=#56566a', [
     '................',
@@ -1645,48 +1646,51 @@ G.sprites = (() => {
     '.OBbRRRRRRBbO...',
     '..OBBbOOBBbO....'
   ]);
-  const GP = 'O=#14141c,G=#6ac84a,g=#3f9a2e,v=#2a6a1e,E=#e84a3a,S=#f8d8b0,T=#7a5a30,t=#5a4020,K=#3a3a44,k=#5a5a66';
+  // 哥布林：绿色大头 + 尖耳 + 大眼睛
+  const GP = 'O=#1b1622,G=#6ac84a,g=#3f9a2e,v=#2a6a1e,E=#1b1622,W=#ffffff,S=#ffd9b3,T=#7a5a30,t=#5a4020,K=#3a3248,k=#5a5270';
   add('e_goblin', GP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OGGGGGGGGO.....',
     '....OGGGGGGGGGGO....',
     '...OGGGGGGGGGGGGO...',
-    '...OGGEEGGGGEEGGO...',
-    '...OGGSSGGGGSSGGO...',
-    '....OGGSSSSSSGGO....',
-    '..OOOGGGGGGGGGOOO...',
-    '..OGGGGGGGGGGGGGO...',
-    '...OGGGGGGGGGGGO....',
-    '....OOTTTTTTTTO.....',
+    '..OOGGGGGGGGGGGGOO..',
+    '.OGGGGWEGGGGWEGGGGO.',
+    '.OGGGGEEGGGGEEGGGGO.',
+    '.OGGGGGGGGGGGGGGGGO.',
+    '..OGGGGGGGGGGGGGGO..',
+    '...OGGGGGGGGGGGGO...',
+    '....OOGGGGGGGGOO....',
+    '......OOOOOOOO......',
+    '.....OTTTTTTTTO.....',
     '....OTTTTTTTTTTO....',
-    '...OTTTTTTTTTTTTO...',
-    '...OTTTTTTTTTTTTO...',
-    '...OTT..TTTT..TTO...',
-    '...Ott..tttt..ttO...',
-    '....OOO..OO..OOO....',
-    '...OKKKO..OOOKKKO...',
-    '...OkKkO...OkKkO....'
+    '....OTTTTTTTTTTO....',
+    '....OTT......TTO....',
+    '....OKKO....OKKO....',
+    '....OkkO....OkkO....',
+    '....OOOO....OOOO....'
   ]);
   add('e_goblin_side', GP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OGGGGGGGGO.....',
     '....OGGGGGGGGGGO....',
     '...OGGGGGGGGGGGGO...',
-    '...OGGEGGGGGGGGGO...',
-    '...OGGSSGGGGGGGGO...',
-    '....OGGSSSSGGGGO....',
-    '..OOOGGGGGGGGGOOO...',
-    '..OGGGGGGGGGGGGGO...',
+    '..OOGGGGGGGGGGGGOO..',
+    '..OGGGGWEGGGGGGGGGO.',
+    '..OGGGGEEGGGGGGGGGO.',
+    '..OGGGGGGGGGGGGGGO..',
+    '...OGGGGGGGGGGGGO...',
     '....OGGGGGGGGGGO....',
-    '.....OOTTTTTTTO.....',
+    '.....OGGGGGGGGO.....',
+    '......OOOOOOOO......',
+    '.....OTTTTTTTTO.....',
+    '....OTTTTTTTTTO.....',
     '....OTTTTTTTTTTO....',
-    '...OTTTTTTTTTTTTO...',
-    '...OTTTTTTTTTTTO....',
-    '...OtttttttttttO....',
-    '....OOtttttttOO.....',
-    '....OOO....OOO......',
-    '...OKKKO...OKKKO....',
-    '...OkKkO...OkKkO....'
+    '....OTTTTTTTTTTO....',
+    '....OKKO...OKKO.....',
+    '....OkkO...OkkO.....',
+    '....OOOO...OOOO.....'
   ]);
   add('e_spider0', 'O=#14141c,P=#5a3a6a,p=#3a2448,R=#e84a5a,E=#e8e86a', [
     '................',
@@ -1710,85 +1714,97 @@ G.sprites = (() => {
     '..OOPPPPPPPOO...',
     '....O......O....'
   ]);
-  const BP = 'O=#14141c,B=#f0f0e0,b=#c0c0b0,D=#3a3a44,K=#3a3a44,k=#5a5a66';
+  // 骷髅：大骷髅头 + 红眼 + 肋骨
+  const BP = 'O=#1b1622,B=#f4f2e8,b=#c8c4b4,D=#2a2838,E=#e84a4a,W=#ffffff,K=#3a3248,k=#5a5270';
   add('e_skeleton', BP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OBBBBBBBBO.....',
     '....OBBBBBBBBBBO....',
-    '...OBbBOOOOOOBbBO...',
-    '...OBbBOOOOOOBbBO...',
-    '...OBbBOOOOOOBbBO...',
+    '...OBBBBBBBBBBBBO...',
+    '..OBBBBBBBBBBBBBBO..',
+    '..OBBWEEBBBBWEEBBO..',
+    '..OBBEEEBBBBEEEBBO..',
+    '..OBBBBBBBBBBBBBBO..',
+    '...OBBOOBBBBOOBBO...',
     '...OBBBBBBBBBBBBO...',
     '....OBBBBBBBBBBO....',
-    '....OBOOBBBBOOBO....',
-    '....OB.OBBBBO.BO....',
-    '....OBBOBBBBOBBO....',
-    '....OB.BBBBBB.BO....',
-    '....OB.OOOOOO.BO....',
-    '....OB..OBBO..BO....',
     '.....OBBBBBBBBO.....',
-    '.....OOO....OOO.....',
-    '....OKKKO..OKKKO....',
-    '....OkKkO..OkKkO....'
+    '......OOOOOOOO......',
+    '.....OBBBBBBBBO.....',
+    '....OBBBBBBBBBBO....',
+    '....OB.BBBBBB.BO....',
+    '.....OBBO..OBBO.....',
+    '.....OBBO..OBBO.....',
+    '.....OOOO..OOOO.....'
   ]);
   add('e_skeleton_side', BP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OBBBBBBBBO.....',
     '....OBBBBBBBBBBO....',
-    '...OBbBOOOOOOBbBO...',
-    '...OBbBOOOOOOBbBO...',
-    '...OBbBOOOOOOBbBO...',
+    '...OBBBBBBBBBBBBO...',
+    '..OBBBBBBBBBBBBBBO..',
+    '..OBBWEEBBBBBBBBBO..',
+    '..OBBEEEBBBBBBBBBO..',
+    '..OBBBBBBBBBBBBBBO..',
+    '...OBBOOBBBBBBBBO...',
     '...OBBBBBBBBBBBBO...',
     '....OBBBBBBBBBBO....',
-    '....OBBOOOOOOBBO....',
-    '....OB.OBBBBO.BO....',
-    '....OB.BBBBBB.BO....',
-    '....OB.OOOOOO.BO....',
-    '....OBBBBBBBBBBO....',
-    '....OB....O...BO....',
     '.....OBBBBBBBBO.....',
-    '.....OOO....OOO.....',
-    '....OKKKO..OKKKO....',
-    '....OkKkO..OkKkO....'
+    '......OOOOOOOO......',
+    '.....OBBBBBBBBO.....',
+    '....OBBBBBBBBBBO....',
+    '....OB.BBBBBB.BO....',
+    '.....OBBO..OBBO.....',
+    '.....OBBO..OBBO.....',
+    '.....OOOO..OOOO.....'
   ]);
-  const MP = 'O=#14141c,M=#e0d0a8,m=#b8a888,D=#3a2a1a,G=#e8b848,g=#b08420,K=#3a3a44,k=#5a5a66';
+  // 木乃伊：绷带头 + 暗带里发光黄眼
+  const MP = 'O=#1b1622,M=#efe6c8,m=#c8b890,D=#2a2233,E=#ffe066,W=#fffbe0,G=#e8b848,K=#3a3248,k=#5a5270';
   add('e_mummy', MP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OMMMMMMMMO.....',
     '....OMMMMMMMMMMO....',
     '...OMMMMMMMMMMMMO...',
-    '...OGGGGGGGGGGGGO...',
-    '...OMMOOOOOOOOMMO...',
-    '...OMMOOOOOOOOMMO...',
+    '..OMMMMMMMMMMMMMMO..',
+    '..OMMDDDDDDDDDDMMO..',
+    '..OMMDWEEDDWEEDMMO..',
+    '..OMMDDDDDDDDDDMMO..',
+    '..OMMMMMMMMMMMMMMO..',
+    '..O' + 'MmMmMmMmMmMmMm' + 'O..',
     '...OMMMMMMMMMMMMO...',
-    '...OMOMOMOMOMOMOMO..',
-    '...OMMMMMMMMMMMMO...',
-    '...OMMMOMMMMOMMMO...',
     '....OMMMMMMMMMMO....',
-    '....OMM......MMO....',
-    '....Omm......mmO....',
-    '.....OOO....OOO.....',
-    '....OKKKO..OKKKO....',
-    '....OkKkO..OkKkO....'
+    '.....OMMMMMMMMO.....',
+    '......OOOOOOOO......',
+    '....OMMMMMMMMMMO....',
+    '....OMMMMMMMMMMO....',
+    '.....OMMO..OMMO.....',
+    '.....OMMO..OMMO.....',
+    '.....OOOO..OOOO.....'
   ]);
   add('e_mummy_side', MP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OMMMMMMMMO.....',
     '....OMMMMMMMMMMO....',
     '...OMMMMMMMMMMMMO...',
-    '...OGGGGGGGGGGGGO...',
-    '...OMMOOOOOOOOMMO...',
-    '...OMMOOOOOOOOMMO...',
-    '...OMMMMMMMMMMMMO...',
-    '...OMMMMMMMMMMMMO...',
-    '...OMOMOMOMOMOMO....',
+    '..OMMMMMMMMMMMMMMO..',
+    '..OMMMDDDDDDDDMMMO..',
+    '..OMMMDWEEDDDDMMMO..',
+    '..OMMMDEEEDDDDMMMO..',
+    '..OMMMMMMMMMMMMMMO..',
+    '..O' + 'MmMmMmMmMmMmMm' + 'O..',
     '...OMMMMMMMMMMMMO...',
     '....OMMMMMMMMMMO....',
-    '....OMM......MMO....',
-    '....Omm......mmO....',
-    '....OOO......OOO....',
-    '...OKKKO....OKKKO...',
-    '...OkKkO....OkKkO...'
+    '.....OMMMMMMMMO.....',
+    '......OOOOOOOO......',
+    '....OMMMMMMMMMMO....',
+    '....OMMMMMMMMMMO....',
+    '.....OMMO..OMMO.....',
+    '.....OMMO..OMMO.....',
+    '.....OOOO..OOOO.....'
   ]);
   add('e_scorpion', 'O=#14141c,C=#c8a050,c=#9a7438,S=#e85a3a,E=#e8e86a', [
     '....................',
@@ -1824,61 +1840,72 @@ G.sprites = (() => {
     '......ORRRRRRRRO......',
     '.......OOOOOOOO.......'
   ]);
-  add('e_imp', 'O=#14141c,R=#d84a3a,r=#a02e20,E=#e8e86a,W=#6a3a2a,S=#f8d8b0,K=#3a3a44,k=#5a5a66', [
+  // 小恶魔：大头 + 双角 + 大眼 + 蝠翼
+  add('e_imp', 'O=#1b1622,R=#e85440,r=#a83020,E=#1b1622,W=#ffffff,S=#ffd9b3,K=#3a3248,k=#5a5270', [
     '..................',
-    '..O..........O....',
-    '..ORO......ORO....',
-    '..OrO......OrO....',
-    '..OrRO....OrRO....',
-    '..OrRROOOORrRO....',
-    '...ORRRRRRRRRO....',
-    '...ORREWEERRO.....',
-    '...ORRSSSSRRO.....',
-    '...ORRRRRRRRO.....',
-    '..OWRRRRRRROWO....',
-    '.OWOORRRRRROOWO...',
-    '.OW...ORRRO...WO..',
-    '......ORRRO.......',
-    '.....OORRROO......',
-    '....OKKKOOKKKO....',
-    '....OkKkOOkKkO....'
+    '..OO..........OO..',
+    '..ORO........ORO..',
+    '..ORO........ORO..',
+    '...ORO......ORO...',
+    '..OORROOOOOORROO..',
+    '..ORRRRRRRRRRRRO..',
+    '.ORRRWERRRRWERRRO.',
+    '.ORRREERRRREERRRO.',
+    '.ORRRRSSSSSSRRRRO.',
+    '..ORRRRRRRRRRRRO..',
+    'OWOORRRRRRRROOWO..',
+    'OWO..ORRRRO..OWO..',
+    '.....ORRRRO.......',
+    '....OORRRROO......',
+    '....OKKOOKKO......',
+    '....OkkOOkkO......',
+    '.....OO..OO.......'
   ]);
-  const CP = 'O=#14141c,P=#6a448c,p=#4a2a68,E=#e86af0,D=#241a34,K=#3a3a44,k=#5a5a66';
+  // 祭司：兜帽大头 + 发光眼
+  const CP = 'O=#1b1622,P=#6a448c,p=#4a2a68,E=#e86af0,W=#ffffff,D=#241a34,K=#3a3248,k=#5a5270';
   add('e_cultist', CP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OPPPPPPPPO.....',
     '....OPPPPPPPPPPO....',
     '...OPPPPPPPPPPPPO...',
+    '..OPPPPPPPPPPPPPPO..',
+    '..OPP' + R('D', 10) + 'PPO..',
+    '..OPPDDWEEDDWEEPPO..',
+    '..OPP' + R('D', 10) + 'PPO..',
     '...OPPPPPPPPPPPPO...',
-    '...OPPDDDDDDDDPPO...',
-    '...OPDEEEEEEEEDPO...',
-    '...OPDEDDDDDDEDPO...',
-    '....OPDDDDDDDDPO....',
+    '...OPPPPPPPPPPPPO...',
     '....OPPPPPPPPPPO....',
-    '...OOPPPPPPPPPPOO...',
-    '...OPPPPPPPPPPPPO...',
-    '...OPP........PPO...',
-    '...OPP........PPO...',
-    '....OOO......OOO....',
-    '...OKKKO....OKKKO...',
-    '...OkKkO....OkKkO...'
+    '....OPPPPPPPPPPO....',
+    '....OPPPPPPPPPPO....',
+    '.....OPPPPPPPPO.....',
+    '.....OPPP..PPPO.....',
+    '.....OPPP..PPPO.....',
+    '....OKKO....OKKO....',
+    '....OkkO....OkkO....',
+    '....OOOO....OOOO....'
   ]);
   add('e_cultist_side', CP, [
     '....................',
-    '.....OOOOOOOOOO.....',
+    '......OOOOOOOO......',
+    '.....OPPPPPPPPO.....',
     '....OPPPPPPPPPPO....',
     '...OPPPPPPPPPPPPO...',
+    '..OPPPPPPPPPPPPPPO..',
+    '..OPP' + R('D', 10) + 'PPO..',
+    '..OPPDDWEEDDWEEPPO..',
+    '..OPP' + R('D', 10) + 'PPO..',
     '...OPPPPPPPPPPPPO...',
-    '...OPPDDDDDPPPPPO...',
-    '...OPDEEEEDPPPPPO...',
-    '...OPDDDDDDPPPPPO...',
+    '...OPPPPPPPPPPPPO...',
     '....OPPPPPPPPPPO....',
-    '...OPPPPPPPPPPPO....',
-    '...OPP.......PPPO...',
-    '...OPP.......PPPO...',
-    '....OOO.....OOO.....',
-    '...OKKKO...OKKKO....',
-    '...OkKkO...OkKkO....'
+    '....OPPPPPPPPPPO....',
+    '....OPPPPPPPPPPO....',
+    '.....OPPPPPPPPO.....',
+    '.....OPPP..PPPO.....',
+    '.....OPPP..PPPO.....',
+    '....OKKO....OKKO....',
+    '....OkkO....OkkO....',
+    '....OOOO....OOOO....'
   ]);
 
   /* ================= 小领主 / Boss ================= */
@@ -1887,99 +1914,99 @@ G.sprites = (() => {
     '................................',
     '................................',
     '........OOOOOOOOOOOOOOOO........',
-    '.......OPPPPPPPPPPPPPPPO.......',
-    '......OPPPPPPPPPPPPPPPPPO......',
-    '......OPPPCCCCCCCCCCPPPPO......',
-    '......OPPPCCCCCCCCCCPPPPO......',
-    '.....OPPPPPPPPPPPPPPPPPPPO.....',
-    '....OPPPEEPPPPPPPPEEPPPPPO.....',
-    '....OPPPEEPPPPPPPPEEPPPPPO.....',
-    '....OPPPPPPPPPPPPPPPPPPPPO.....',
-    '....OPPPRRPPPPPPRRPPPPPPPO.....',
-    '....OPPPRRPPPPPPRRPPPPPPPO.....',
-    '...OOPPPPPPPPPPPPPPPPPPPPOO....',
-    '...OPPPPPPPPPPPPPPPPPPPPPPPO...',
-    '...OPPpPPOOOOOOOOOOOOPPpPPO....',
-    '..OPPpP.....OPPPO.....PpPPO....',
-    '..OPPP......OPPPO......PPPO....',
-    '..OPP.......OPPPO.......PPO....',
-    '..OO........OOOO........OO.....'
+    '.......OPPPPPPPPPPPPPPPO........',
+    '......OPPPPPPPPPPPPPPPPPO.......',
+    '......OPPPCCCCCCCCCCPPPPO.......',
+    '......OPPPCCCCCCCCCCPPPPO.......',
+    '.....OPPPPPPPPPPPPPPPPPPPO......',
+    '....OPPPEEPPPPPPPPEEPPPPPO......',
+    '....OPPPEEPPPPPPPPEEPPPPPO......',
+    '....OPPPPPPPPPPPPPPPPPPPPO......',
+    '....OPPPRRPPPPPPRRPPPPPPPO......',
+    '....OPPPRRPPPPPPRRPPPPPPPO......',
+    '...OOPPPPPPPPPPPPPPPPPPPPOO.....',
+    '...OPPPPPPPPPPPPPPPPPPPPPPPO....',
+    '...OPPpPPOOOOOOOOOOOOPPpPPO.....',
+    '..OPPpP.....OPPPO.....PpPPO.....',
+    '..OPPP......OPPPO......PPPO.....',
+    '..OPP.......OPPPO.......PPO.....',
+    '..OO........OOOO........OO......'
   ]);
   add('b_mummyking', 'O=#14141c,M=#e0d0a8,m=#b8a888,D=#3a2a1a,C=#e8b848,c=#b08420,R=#e84a3a,K=#3a3a44,k=#5a5a66', [
     '..............................',
     '..............................',
     '.......OOOOOOOOOOOOOOOO.......',
     '......OCCCCCCCCCCCCCCCCO......',
-    '.....OCCCCCCCCCCCCCCCCCO.....',
-    '.....OcCcCcCcCcCcCcCcCcO.....',
-    '.....OMMMMMMMMMMMMMMMMMO.....',
-    '....OMMOOOOOOOOOOOOOOMMO.....',
-    '....OMMOOOOOOOOOOOOOOMMO.....',
-    '....OMMOOOOOOOOOOOOOOMMO.....',
-    '....OMMMMMMMMMMMMMMMMMMO.....',
-    '....OMOMOMOMOMOMOMOMOMOMO....',
-    '....OMOMOMOMOMOMOMOMOMOMO....',
-    '.....OMMMMMMMMMMMMMMMMMO.....',
-    '.....OMMMOOOMMMOOOMMMMMO.....',
-    '.....OMMMMMMMMMMMOMMMMMO.....',
-    '.....OM......OMO......MO.....',
-    '.....OM......OMO......MO.....',
-    '.....OM......OMO......MO.....',
-    '.....Om......OmO......mO.....',
-    '.....OO......OOO......OO.....',
-    '....OKKKO...OOOOO...OKKKO....',
-    '....OkKkO...OkKkO...OkKkO....'
+    '.....OCCCCCCCCCCCCCCCCCO......',
+    '.....OcCcCcCcCcCcCcCcCcO......',
+    '.....OMMMMMMMMMMMMMMMMMO......',
+    '....OMMOOOOOOOOOOOOOOMMO......',
+    '....OMMOOOOOOOOOOOOOOMMO......',
+    '....OMMOOOOOOOOOOOOOOMMO......',
+    '....OMMMMMMMMMMMMMMMMMMO......',
+    '....OMOMOMOMOMOMOMOMOMOMO.....',
+    '....OMOMOMOMOMOMOMOMOMOMO.....',
+    '.....OMMMMMMMMMMMMMMMMMO......',
+    '.....OMMMOOOMMMOOOMMMMMO......',
+    '.....OMMMMMMMMMMMOMMMMMO......',
+    '.....OM......OMO......MO......',
+    '.....OM......OMO......MO......',
+    '.....OM......OMO......MO......',
+    '.....Om......OmO......mO......',
+    '.....OO......OOO......OO......',
+    '....OKKKO...OOOOO...OKKKO.....',
+    '....OkKkO...OkKkO...OkKkO.....'
   ]);
   add('b_lavagolem', 'O=#14141c,R=#8a4a34,r=#5e3226,L=#ff8a3a,l=#ffd060,E=#ffe060', [
-    '..............................',
-    '..............................',
-    '.........OOOOOOOOOOO...........',
-    '........ORRRRRRRRRRRRO.........',
-    '.......ORRRRRLLRRRRRRRO........',
-    '......ORRRRLLLLLLRRRRRRO.......',
-    '......ORRRLLRRRRRRLLRRRO.......',
-    '.....ORRRRLLRRRRRRLLRRRRO......',
-    '.....ORRREERRRRRRRREERRRO......',
-    '.....ORRREERRRRRRRREERRRO......',
-    '.....ORRRRRRRRRRRRRRRRRRO......',
-    '.....ORRRRLLRRRRRRLLRRRRO......',
-    '......ORRRLLLLLLLLRRRRO........',
-    '......ORRRRRLLRRLLRRRRRO.......',
-    '.....OORRRRRRRRRRRRRRRROO......',
-    '.....ORRRROOOORRROOORRRRO......',
-    '.....ORRRR.OOORROOORRRRO.......',
-    '......ORRRROOOORRRRRRO.........',
-    '......ORrRROOOOORRRRRO.........',
-    '.......ORRRRRRRRRRRRRO..........',
-    '........ORRRRRRRRRRO............',
-    '.........OOOOOOOOO.............'
+    R('.', 30),
+    R('.', 30),
+    R('.', 9) + 'OOOOOOOOOOO' + R('.', 10),
+    R('.', 8) + 'O' + R('R', 11) + 'O' + R('.', 9),
+    R('.', 7) + 'O' + 'RRRRR' + 'LL' + R('R', 7) + 'O' + R('.', 7),
+    R('.', 6) + 'O' + 'RRRR' + R('L', 6) + R('R', 6) + 'O' + R('.', 6),
+    R('.', 6) + 'O' + 'RRR' + 'LL' + R('R', 6) + 'LL' + 'RRR' + 'O' + R('.', 6),
+    R('.', 5) + 'O' + 'RRRR' + 'LL' + R('R', 6) + 'LL' + 'RRRR' + 'O' + R('.', 5),
+    R('.', 5) + 'O' + 'RRR' + 'EE' + R('R', 8) + 'EE' + 'RRR' + 'O' + R('.', 5),
+    R('.', 5) + 'O' + 'RRR' + 'EE' + R('R', 8) + 'EE' + 'RRR' + 'O' + R('.', 5),
+    R('.', 5) + 'O' + R('R', 18) + 'O' + R('.', 5),
+    R('.', 5) + 'O' + 'RRRR' + 'LL' + R('R', 6) + 'LL' + 'RRRR' + 'O' + R('.', 5),
+    R('.', 6) + 'O' + 'RRR' + R('L', 8) + 'RRRR' + 'O' + R('.', 7),
+    R('.', 6) + 'O' + 'RRRRR' + 'LL' + 'RR' + 'LL' + 'RRRRR' + 'O' + R('.', 6),
+    R('.', 5) + 'OO' + R('R', 16) + 'OO' + R('.', 5),
+    R('.', 5) + 'O' + 'RRRR' + 'OOOO' + 'RRR' + 'OOO' + 'RRRR' + 'O' + R('.', 5),
+    R('.', 5) + 'O' + 'RRRR' + '.' + 'OOO' + 'RR' + 'OOO' + 'RRRR' + 'O' + R('.', 6),
+    R('.', 6) + 'O' + 'RRRR' + 'OOOO' + R('R', 6) + 'O' + R('.', 8),
+    R('.', 6) + 'O' + 'RrRR' + 'OOOOO' + 'RRRRR' + 'O' + R('.', 8),
+    R('.', 7) + 'O' + R('R', 13) + 'O' + R('.', 8),
+    R('.', 8) + 'O' + R('R', 10) + 'O' + R('.', 10),
+    R('.', 9) + 'OOOOOOOOO' + R('.', 12)
   ]);
   add('b_inferno', 'O=#14141c,R=#c83a2e,r=#8c2418,E=#ffe86a,A=#3a3a4a,a=#282838,H=#2a1a14,F=#ff8a3a,f=#ffd060,Y=#ffe86a', [
     '................................',
-    '........O..........O...........',
-    '.......ORO........ORO..........',
-    '.......ORO........ORO..........',
-    '......ORRRO......ORRRO.........',
-    '......ORRRRO....ORRRRO.........',
-    '......ORRRROOOOORRRRRO.........',
-    '.......ORRRRRRRRRRRRO..........',
-    '.......ORRRRRRRRRRRRO..........',
-    '.......ORRYEERYYEERYO..........',
-    '.......ORRYEERYYEERYO..........',
-    '.......ORRRRRRRRRRRRO..........',
-    '........ORRRRRRRRRRO...........',
-    '.......OORRRRRRRRRROO..........',
-    '......OAOORRRRRRRROOAO.........',
-    '.....OAOOORRRRRRRROOOAO........',
-    '.....OAAOORRRRRRRROOAAO........',
-    '.....OAAAOORRRRROOAAAO.........',
-    '......OAAAAOOROOAAAAO..........',
-    '.......OAAAAAAAAAAAAO..........',
-    '.......OOAAOOOOOOAAOO..........',
-    '........OO........OO...........',
-    '........OFFO......OFFO.........',
-    '........OFFO......OFFO.........',
-    '........OOOO......OOOO.........'
+    '........O..........O............',
+    '.......ORO........ORO...........',
+    '.......ORO........ORO...........',
+    '......ORRRO......ORRRO..........',
+    '......ORRRRO....ORRRRO..........',
+    '......ORRRROOOOORRRRRO..........',
+    '.......ORRRRRRRRRRRRO...........',
+    '.......ORRRRRRRRRRRRO...........',
+    '.......ORRYEERYYEERYO...........',
+    '.......ORRYEERYYEERYO...........',
+    '.......ORRRRRRRRRRRRO...........',
+    '........ORRRRRRRRRRO............',
+    '.......OORRRRRRRRRROO...........',
+    '......OAOORRRRRRRROOAO..........',
+    '.....OAOOORRRRRRRROOOAO.........',
+    '.....OAAOORRRRRRRROOAAO.........',
+    '.....OAAAOORRRRROOAAAO..........',
+    '......OAAAAOOROOAAAAO...........',
+    '.......OAAAAAAAAAAAAO...........',
+    '.......OOAAOOOOOOAAOO...........',
+    '........OO........OO............',
+    '........OFFO......OFFO..........',
+    '........OFFO......OFFO..........',
+    '........OOOO......OOOO..........'
   ]);
   add('b_sovereign', 'O=#14141c,D=#2e2e40,d=#1e1e2c,E=#e84ae8,F=#ff8af0,C=#e8b848,c=#b08420,P=#6a448c,p=#4a2a68,K=#3a3a44,k=#5a5a66', [
     '................................',
@@ -1991,7 +2018,7 @@ G.sprites = (() => {
     '......ODDDDDDDDDDDDDDDDO........',
     '......ODDDDDDDDDDDDDDDDO........',
     '......ODDEEEEEDDDEEEEEDO........',
-    '......ODDFEEFDDDFEEFDO.........',
+    '......ODDFEEFDDDFEEFDO..........',
     '......ODDEEEEEDDDEEEEEDO........',
     '......ODDDDDDDDDDDDDDDDO........',
     '.......ODDDDDDDDDDDDDDO.........',
@@ -2224,7 +2251,7 @@ G.sprites = (() => {
     '..OGGGGO..',
     '.OGGGGGO..',
     'OGGGGDO...',
-    'OO.......'
+    'OO........'
   ]);
   add('pk_chest', 'O=#14141c,C=#a06a30,L=#c88850,l=#7a4e20,G=#e8b848', [
     '..............',
@@ -2359,8 +2386,8 @@ G.sprites = (() => {
 
   /* ================= 精英换色表（键为单字符） ================= */
   const ELITE_PAL = {
-    e_slime0: { G: '#c85a5a', g: '#8c3a3a', v: '#5a2626', L: '#f0b8b8', S: '#5a2626' },
-    e_slime1: { G: '#c85a5a', g: '#8c3a3a', v: '#5a2626', L: '#f0b8b8', S: '#5a2626' },
+    e_slime0: { G: '#c85a5a', g: '#8c3a3a', v: '#5a2626', L: '#f0b8b8' },
+    e_slime1: { G: '#c85a5a', g: '#8c3a3a', v: '#5a2626', L: '#f0b8b8' },
     e_bat0: { B: '#8c4a8c', b: '#5a2a5a', R: '#ffe06a' },
     e_bat1: { B: '#8c4a8c', b: '#5a2a5a', R: '#ffe06a' },
     e_goblin: { G: '#c85a5a', g: '#8c3a3a', v: '#5a2626', T: '#4a2a5a', t: '#382040' },
@@ -2380,11 +2407,11 @@ G.sprites = (() => {
 
   /* ================= 行走帧（腿部行平移生成） ================= */
   const WALK_LEGS = {
-    p_front: [22, 23], p_side: [22, 23], p_back: [22, 23],
+    p_front: [20, 23], p_side: [20, 23], p_back: [20, 23],
     e_goblin: [17, 18], e_goblin_side: [17, 18],
-    e_skeleton: [16, 17], e_skeleton_side: [16, 17],
-    e_mummy: [15, 16], e_mummy_side: [15, 16],
-    e_cultist: [15, 16], e_cultist_side: [15, 16],
+    e_skeleton: [17, 18], e_skeleton_side: [17, 18],
+    e_mummy: [17, 18], e_mummy_side: [17, 18],
+    e_cultist: [17, 18], e_cultist_side: [17, 18],
     e_imp: [15, 16],
     n_merchant: [15, 16], n_blacksmith: [14, 15],
     b_mummyking: [21, 22], b_inferno: [22, 23], b_sovereign: [24, 25], b_mimic: [18, 19]
@@ -5442,6 +5469,11 @@ G.game = (() => {
             for (const ch of row) {
               if (ch !== '.' && !palKeys.has(ch)) push('精灵 ' + sid + ' 行含未定义字符: ' + ch);
             }
+          }
+          // 行宽一致：同一精灵所有行必须等宽，否则像素板会错位
+          const w0 = def.m[0].length;
+          for (const row of def.m) {
+            if (row.length !== w0) { push('精灵行宽不一致: ' + sid + ' 期望' + w0 + ' 实际' + row.length); break; }
           }
         }
       }
