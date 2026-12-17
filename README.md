@@ -127,7 +127,7 @@ star-tower/
 ├─ js/utils.js       数学工具、种子RNG、存档(localStorage)
 ├─ js/audio.js       WebAudio 合成音效 + 芯片音乐音序器
 ├─ js/data.js        全数值：武器/防具/技能/天赋/附魔/药水/怪物/Boss/主题/皮肤/成就
-├─ js/sprites.js     程序化像素精灵 v3（24~32px 三档阴影建模+行走帧）+ 伪3D图块
+├─ js/sprites.js     程序化像素精灵 v4（元气骑士风 Q 版大头建模 + 行走帧）+ 伪3D图块
 ├─ js/world.js       随机地图生成（连通性兜底 BFS）+ 碰撞 + 墙体脱困
 ├─ js/entities.js    主角/敌人AI/Boss弹幕/弹丸/掉落/粒子/召唤物/NPC
 ├─ js/game.js        状态机/战斗结算/升级三选一/商店铁匠/成就/作弊/自测
