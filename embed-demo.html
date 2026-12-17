@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>娓告垙鍐呭祵婕旂ず</title>
+<style>
+  body {
+    margin: 0; padding: 24px;
+    background: #14141c;
+    color: #e8e8e8;
+    font-family: "Courier New", monospace;
+    text-align: center;
+  }
+  h1 { color: #ffe06a; font-size: 22px; }
+  p { color: #8a8ab8; font-size: 13px; line-height: 1.9; }
+  .frame-box {
+    max-width: 960px;
+    margin: 16px auto;
+    background: #000;
+    border: 3px solid #4a4a62;
+    box-shadow: 0 0 40px rgba(90,60,160,.4);
+  }
+  iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    display: block;
+  }
+  #status {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #6ae87a;
+  }
+</style>
+</head>
+<body>
+<h1>猸?鏄熷鍕囪€?路 iframe 鍐呭祵婕旂ず</h1>
+<p>
+  涓嬮潰鐨勬父鎴忓氨宓屽湪 iframe 閲屻€傛妸杩欐浠ｇ爜鏀捐繘浣犵殑缃戦〉鍗冲彲锛?br>
+  <code style="background:#000;padding:6px 10px;display:inline-block;margin-top:6px">
+    &lt;iframe src="浣犵殑鎵樼鍦板潃/star-tower-standalone.html" style="width:100%;aspect-ratio:16/9;border:0" allow="autoplay"&gt;&lt;/iframe&gt;
+  </code>
+</p>
+<div class="frame-box">
+  <iframe id="game" src="./index.html" allow="autoplay; fullscreen"></iframe>
+</div>
+<div id="status">妫€娴嬩腑鈥?/div>
+<script>
+  // 鍚屾簮鏃堕獙璇?iframe 鍐呮父鎴忔槸鍚︽甯稿惎鍔紙璺ㄥ煙鎵樼鏃剁敱娴忚鍣ㄧ洿鎺ュ姞杞斤級
+  const f = document.getElementById('game');
+  const st = document.getElementById('status');
+  function check() {
+    try {
+      const doc = f.contentDocument || f.contentWindow.document;
+      const t = doc && doc.title || '';
+      st.textContent = '鉁?娓告垙宸插姞杞? ' + t;
+      st.style.color = '#6ae87a';
+    } catch (e) {
+      // 璺ㄥ煙锛氭棤娉曡鍙栧唴閮ㄦ枃妗ｏ紝浣?iframe 鏈韩鐢辨祻瑙堝櫒姝ｅ父鍔犺浇
+      st.textContent = '鈩癸笍 璺ㄥ煙鍐呭祵锛氭祻瑙堝櫒宸插姞杞?iframe锛堟棤娉曚粠澶栭儴璇诲彇鍏跺唴瀹瑰睘姝ｅ父鐜拌薄锛?;
+      st.style.color = '#9ad0f0';
+    }
+  }
+  f.addEventListener('load', function () { setTimeout(check, 800); });
+  setTimeout(check, 2000);
+</script>
+</body>
+</html>
